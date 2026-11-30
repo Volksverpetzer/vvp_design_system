@@ -41,7 +41,7 @@ export interface InputButtonProps extends Omit<
  */
 export const InputButton = forwardRef<HTMLInputElement, InputButtonProps>(
   function InputButton(
-    { buttonLabel, buttonDisabled, buttonAriaLabel, style, ...rest },
+    { buttonLabel, buttonDisabled, buttonAriaLabel, className, style, ...rest },
     ref,
   ) {
     const buttonRef = useRef<HTMLButtonElement>(null);
@@ -64,12 +64,17 @@ export const InputButton = forwardRef<HTMLInputElement, InputButtonProps>(
       <div className="vvp-ui-input-button">
         <Input
           ref={ref}
-          className="vvp-ui-input-button__field"
+          {...rest}
+          // A consumer className is added to the field's own class, never
+          // replaces it: the layout (and the padding for the button) hangs
+          // off vvp-ui-input-button__field.
+          className={["vvp-ui-input-button__field", className]
+            .filter(Boolean)
+            .join(" ")}
           style={{
             ...style,
             paddingRight: buttonWidth ? buttonWidth + 8 : undefined,
           }}
-          {...rest}
         />
         <Button
           ref={buttonRef}
