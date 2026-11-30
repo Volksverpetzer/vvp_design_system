@@ -1,5 +1,13 @@
 # @volksverpetzer/design-tokens
 
+## 1.0.0
+
+### Major Changes
+
+- [#81](https://github.com/Volksverpetzer/vvp_design_system/pull/81) [`4146290`](https://github.com/Volksverpetzer/vvp_design_system/commit/41462902829633cc29b0c55012c1185f321932e6) Thanks [@rejas](https://github.com/rejas)! - New colour token `borderControl` (`--vvp-border-control`): the resting outline of form controls, at least 3:1 against `background` (WCAG 1.4.11). Volksverpetzer light `#6F94A6` (3.25:1), dark `#55707B` (3.73:1); Mimikama light `[#888](https://github.com/Volksverpetzer/vvp_design_system/issues/888)` (3.54:1), dark `#7A7A7A` (3.75:1).
+
+  `Input` and `PillGroup` use it for their borders instead of `surface`, which was only about 1.2:1 in both schemes, so unselected pills and empty inputs were hard to make out.
+
 ## 0.13.0
 
 ### Minor Changes
