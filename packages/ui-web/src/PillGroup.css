@@ -8,7 +8,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--vvp-surface, #e2f0f5);
+  border: 2px solid var(--vvp-border-control, #6f94a6);
   border-radius: var(--vvp-radius-full, 9999px);
   background: var(--vvp-background, #fff);
   color: var(--vvp-text, #111);

@@ -124,3 +124,21 @@ for (const brand of BRANDS) {
     );
   });
 }
+
+// `borderControl` is the resting outline of form controls (ui-web Input and
+// PillGroup), so it must reach the WCAG 1.4.11 non-text minimum against the
+// page background in every brand and scheme.
+for (const brand of BRANDS) {
+  const colors = loadColors(brand);
+  for (const scheme of SCHEMES) {
+    const fg = colors[scheme].borderControl.$value;
+    const bg = colors[scheme].background.$value;
+    test(`${brand} ${scheme}: borderControl ${fg} on background ${bg} ≥ ${WCAG_NON_TEXT}:1`, () => {
+      const ratio = contrastRatio(fg, bg);
+      assert.ok(
+        ratio >= WCAG_NON_TEXT,
+        `${brand} ${scheme} borderControl ${fg} on background ${bg} is ${ratio.toFixed(3)}:1, needs ≥ ${WCAG_NON_TEXT}:1`,
+      );
+    });
+  }
+}
