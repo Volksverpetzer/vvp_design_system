@@ -13,7 +13,7 @@ const meta: Meta<typeof Callout> = {
   component: Callout,
   tags: ["autodocs"],
   args: {
-    variant: "info",
+    color: "info",
     children: (
       <p>
         Update: Wir haben den Artikel um die Stellungnahme des Ministeriums
@@ -22,7 +22,7 @@ const meta: Meta<typeof Callout> = {
     ),
   },
   argTypes: {
-    variant: {
+    color: {
       control: "select",
       options: ["info", "warning", "success", "error"],
     },
@@ -37,21 +37,21 @@ export const Info: Story = {};
 
 export const Warning: Story = {
   args: {
-    variant: "warning",
+    color: "warning",
     children: <p>Achtung: Die Zahlen beziehen sich nur auf 2023.</p>,
   },
 };
 
 export const Success: Story = {
   args: {
-    variant: "success",
+    color: "success",
     children: <p>Die Falschmeldung wurde inzwischen gelöscht.</p>,
   },
 };
 
 export const Error: Story = {
   args: {
-    variant: "error",
+    color: "error",
     children: (
       <p>Korrektur: In einer früheren Fassung stand 2019 statt 2009.</p>
     ),
@@ -64,7 +64,7 @@ export const WithIcon: Story = {
 
 export const MultipleParagraphs: Story = {
   args: {
-    variant: "warning",
+    color: "warning",
     icon: <InfoIcon />,
     children: (
       <>

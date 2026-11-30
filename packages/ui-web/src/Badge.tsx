@@ -1,14 +1,21 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
+import type { Color } from "./Color";
 import "./Badge.css";
 
-export type BadgeVariant =
-  "primary" | "accent" | "neutral" | "error" | "pruefpunkt";
+export type BadgeColor = Extract<
+  Color,
+  "primary" | "accent" | "neutral" | "error" | "pruefpunkt"
+>;
 
 export type BadgeSize = "sm" | "md";
 
-export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  variant?: BadgeVariant;
+export interface BadgeProps extends Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  "color"
+> {
+  /** @default "neutral" */
+  color?: BadgeColor;
   /** @default "md" */
   size?: BadgeSize;
   /** Rendered before the label — an SVG icon, sized to match the text. */
@@ -18,12 +25,12 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 /**
  * Small pill label — category tags, status markers, counts. Soft/tinted
- * style (a light tint of the variant color as background, the variant
- * color itself as text) rather than a solid fill, so it reads as a label
+ * style (a light tint of the color as background, the color itself as
+ * text) rather than a solid fill, so it reads as a label
  * rather than a button.
  */
 export function Badge({
-  variant = "neutral",
+  color = "neutral",
   size = "md",
   icon,
   className,
@@ -32,7 +39,7 @@ export function Badge({
 }: BadgeProps) {
   const classes = [
     "vvp-ui-badge",
-    `vvp-ui-badge--${variant}`,
+    `vvp-ui-badge--${color}`,
     `vvp-ui-badge--size-${size}`,
     className,
   ]

@@ -31,7 +31,7 @@ export interface InputButtonProps extends Omit<
 /**
  * A text input with a primary action button embedded in its right edge —
  * the "paste a value and go" pattern (a URL shortener, an email signup
- * field). Composes `Input` and `Button` (`variant="primary"`, `size="sm"`,
+ * field). Composes `Input` and `Button` (`color="primary"`, `size="sm"`,
  * `type="submit"`) rather than inventing new styling.
  *
  * The button's own rendered width is measured and applied as the input's

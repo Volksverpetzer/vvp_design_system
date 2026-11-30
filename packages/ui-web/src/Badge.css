@@ -29,8 +29,8 @@
 }
 
 /*
- * Soft/tinted style: a light tint of the variant color as background, the
- * variant color itself as text — reads as a label, not a button. Tints are
+ * Soft/tinted style: a light tint of the color as background, the color
+ * itself as text — reads as a label, not a button. Tints are
  * derived with color-mix() rather than separate "light" tokens, so they
  * stay in sync with the source color automatically.
  */
@@ -64,9 +64,9 @@
  * which is theme-independent. Dark-mode brand colors are deliberately
  * lightened for legibility on a near-black page, so mixed with `white` at
  * 15% they lose too much contrast against their own text color (as low as
- * ~2:1 for some variant/brand pairings, against a 4.5:1 requirement).
+ * ~2:1 for some color/brand pairings, against a 4.5:1 requirement).
  *
- * Each variant below uses whichever tint direction and percentage clears
+ * Each color below uses whichever tint direction and percentage clears
  * 4.5:1 for both Volksverpetzer and Mimikama's dark palettes (verified with
  * the WCAG contrast formula) — primary and accent read fine tinted toward
  * white, error and pruefpunkt need black instead.

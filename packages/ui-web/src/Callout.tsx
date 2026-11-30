@@ -1,13 +1,20 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
+import type { Color } from "./Color";
 import "./Callout.css";
 
-export type CalloutVariant = "info" | "warning" | "success" | "error";
+export type CalloutColor = Extract<
+  Color,
+  "info" | "warning" | "success" | "error"
+>;
 
-export interface CalloutProps extends HTMLAttributes<HTMLDivElement> {
+export interface CalloutProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  "color"
+> {
   /** @default "info" */
-  variant?: CalloutVariant;
-  /** Shown left of the content in the variant color — an SVG icon. */
+  color?: CalloutColor;
+  /** Shown left of the content in the callout color — an SVG icon. */
   icon?: ReactNode;
   children: ReactNode;
 }
@@ -23,13 +30,13 @@ export interface CalloutProps extends HTMLAttributes<HTMLDivElement> {
  * vvp_wp_patches renders legacy WPBakery message boxes with these classes.
  */
 export function Callout({
-  variant = "info",
+  color = "info",
   icon,
   className,
   children,
   ...rest
 }: CalloutProps) {
-  const classes = ["vvp-ui-callout", `vvp-ui-callout--${variant}`, className]
+  const classes = ["vvp-ui-callout", `vvp-ui-callout--${color}`, className]
     .filter(Boolean)
     .join(" ");
 

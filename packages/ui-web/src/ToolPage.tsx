@@ -1,13 +1,13 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
-import type { BadgeVariant } from "./Badge";
+import type { BadgeColor } from "./Badge";
 import { Badge } from "./Badge";
 import { ThemeToggle } from "./ThemeToggle";
 import "./ToolPage.css";
 
 export interface ToolPageTag {
   label: ReactNode;
-  variant?: BadgeVariant;
+  color?: BadgeColor;
 }
 
 const GithubIcon = () => (
@@ -139,7 +139,7 @@ export function ToolPage({
           {tags && tags.length > 0 ? (
             <div className="vvp-ui-tool-page__tags">
               {tags.map((tag, index) => (
-                <Badge key={index} variant={tag.variant ?? "neutral"} size="sm">
+                <Badge key={index} color={tag.color ?? "neutral"} size="sm">
                   {tag.label}
                 </Badge>
               ))}

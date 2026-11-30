@@ -1,6 +1,7 @@
 import { useId } from "react";
 import type { KeyboardEvent } from "react";
 
+import type { Color } from "./Color";
 import "./PillGroup.css";
 
 export interface PillGroupOption {
@@ -8,6 +9,8 @@ export interface PillGroupOption {
   value: string;
   disabled?: boolean;
 }
+
+export type PillGroupColor = Extract<Color, "primary" | "accent">;
 
 export interface PillGroupProps {
   /** Visually hidden unless `label` is also rendered by the consumer via `aria-labelledby` — falls back to this as the accessible name. */
@@ -18,6 +21,12 @@ export interface PillGroupProps {
   value: string;
   onChange: (value: string) => void;
   size?: "sm" | "md";
+  /**
+   * Color of the selected pill and the hover/focus outline. `accent`
+   * (pink) for donation forms, next to an accent `Button`.
+   * @default "primary"
+   */
+  color?: PillGroupColor;
   disabled?: boolean;
   className?: string;
 }
@@ -37,6 +46,7 @@ export function PillGroup({
   value,
   onChange,
   size = "md",
+  color = "primary",
   disabled = false,
   className,
 }: PillGroupProps) {
@@ -84,6 +94,7 @@ export function PillGroup({
       aria-labelledby={ariaLabelledBy}
       className={classes}
       data-size={size}
+      data-color={color}
     >
       {options.map((option, i) => {
         const checked = option.value === value;

@@ -43,6 +43,12 @@ export const Small: Story = {
   render: (args) => <ControlledPillGroup {...args} />,
 };
 
+/** Pink, for donation forms next to an accent Button. */
+export const Accent: Story = {
+  args: { value: "bahn", color: "accent" },
+  render: (args) => <ControlledPillGroup {...args} />,
+};
+
 export const WithDisabledOption: Story = {
   args: {
     value: "pkw",
