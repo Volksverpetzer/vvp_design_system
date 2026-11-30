@@ -4,9 +4,12 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import type { Color } from "./Color";
 import "./Button.css";
 
-export type ButtonColor = Extract<Color, "primary" | "accent" | "neutral">;
-/** The shape: a filled button or an outlined one. */
-export type ButtonVariant = "solid" | "outline";
+export type ButtonColor = Extract<Color, "primary" | "accent">;
+/**
+ * Emphasis, from most to least: `solid` (filled with the color), `tonal`
+ * (a pale tint of it, like Material 3's filled tonal button), `outline`.
+ */
+export type ButtonVariant = "solid" | "tonal" | "outline";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps extends Omit<

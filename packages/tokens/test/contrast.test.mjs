@@ -142,3 +142,22 @@ for (const brand of BRANDS) {
     });
   }
 }
+
+// ui-web's tonal Button puts `text` on the color's pale tint: `surface` for
+// primary, `surfaceAccent` for accent. Same AA text bar.
+for (const brand of BRANDS) {
+  const colors = loadColors(brand);
+  for (const scheme of SCHEMES) {
+    for (const tint of ["surface", "surfaceAccent"]) {
+      const fg = colors[scheme].text.$value;
+      const bg = colors[scheme][tint].$value;
+      test(`${brand} ${scheme}: text ${fg} on ${tint} ${bg} ≥ ${WCAG_AA_TEXT}:1`, () => {
+        const ratio = contrastRatio(fg, bg);
+        assert.ok(
+          ratio >= WCAG_AA_TEXT,
+          `${brand} ${scheme} text ${fg} on ${tint} ${bg} is ${ratio.toFixed(3)}:1, needs ≥ ${WCAG_AA_TEXT}:1`,
+        );
+      });
+    }
+  }
+}

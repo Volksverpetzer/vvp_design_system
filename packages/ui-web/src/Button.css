@@ -38,19 +38,21 @@
 
 /*
  * Color × variant: each color only sets the --vvp-ui-btn-* roles below,
- * each variant (solid/outline) only reads them, so every combination works
+ * each variant (solid/tonal/outline) only reads them, so every combination works
  * without a rule per pair.
  *   fill / on / fill-hover: solid background, its text, its hover
+ *   tint:                   tonal background, outline hover background
  *   line / line-text:       outline border and text
- *   tint:                   outline hover background
+ * Tonal text is the normal text color (like Material 3's on-container
+ * colors): the brand colors as text reach only ~4.3:1 on their own tint.
  */
 .vvp-ui-btn--primary {
   --vvp-ui-btn-fill: var(--vvp-primary, #1b7194);
   --vvp-ui-btn-on: var(--vvp-on-primary, #fff);
   --vvp-ui-btn-fill-hover: var(--vvp-primary-muted, #3893c0);
+  --vvp-ui-btn-tint: var(--vvp-surface, #e2f0f5);
   --vvp-ui-btn-line: var(--vvp-link-text, #1b7194);
   --vvp-ui-btn-line-text: var(--vvp-link-text, #1b7194);
-  --vvp-ui-btn-tint: var(--vvp-surface, #e2f0f5);
 }
 
 /*
@@ -66,18 +68,9 @@
     var(--vvp-accent, #db2685) 85%,
     black
   );
+  --vvp-ui-btn-tint: var(--vvp-surface-accent, #f5e2ec);
   --vvp-ui-btn-line: var(--vvp-accent-text, #c81f79);
   --vvp-ui-btn-line-text: var(--vvp-accent-text, #c81f79);
-  --vvp-ui-btn-tint: var(--vvp-surface-accent, #f5e2ec);
-}
-
-.vvp-ui-btn--neutral {
-  --vvp-ui-btn-fill: var(--vvp-surface, #e2f0f5);
-  --vvp-ui-btn-on: var(--vvp-text, #111);
-  --vvp-ui-btn-fill-hover: var(--vvp-surface-input, #badde8);
-  --vvp-ui-btn-line: var(--vvp-border-control, #6f94a6);
-  --vvp-ui-btn-line-text: var(--vvp-text, #111);
-  --vvp-ui-btn-tint: var(--vvp-surface, #e2f0f5);
 }
 
 .vvp-ui-btn--solid {
@@ -87,6 +80,20 @@
 
 .vvp-ui-btn--solid:hover:not(:disabled) {
   background: var(--vvp-ui-btn-fill-hover);
+}
+
+/* Quieter than solid: a pale tint of the color with normal text. */
+.vvp-ui-btn--tonal {
+  background: var(--vvp-ui-btn-tint);
+  color: var(--vvp-text, #111);
+}
+
+.vvp-ui-btn--tonal:hover:not(:disabled) {
+  background: color-mix(
+    in srgb,
+    var(--vvp-ui-btn-tint) 85%,
+    var(--vvp-ui-btn-fill)
+  );
 }
 
 .vvp-ui-btn--outline {
