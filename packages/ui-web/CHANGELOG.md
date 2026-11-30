@@ -1,5 +1,11 @@
 # @volksverpetzer/ui-web
 
+## 1.0.1
+
+### Patch Changes
+
+- [#83](https://github.com/Volksverpetzer/vvp_design_system/pull/83) [`d580a74`](https://github.com/Volksverpetzer/vvp_design_system/commit/d580a7449cb21a555099eb4d732a32d50816ee23) Thanks [@rejas](https://github.com/rejas)! - `InputButton`: a `className` passed by the consumer is now added to the field's own `vvp-ui-input-button__field` class instead of replacing it. Before, it removed the field's layout class, so the room reserved for the embedded button was lost.
+
 ## 1.0.0
 
 ### Major Changes
