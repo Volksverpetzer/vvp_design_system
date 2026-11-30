@@ -1,6 +1,8 @@
 ---
-"@volksverpetzer/ui-web": minor
+"@volksverpetzer/ui-web": major
 ---
+
+First stable release (1.0.0, together with `@volksverpetzer/design-tokens` 1.0.0). From now on, breaking changes get a major version.
 
 **Breaking:** components now pick their color with `color` and their shape with `variant`, as in MUI (`color` + `variant`) and SwiftUI (`.tint` + `.buttonStyle`). Before, `variant` mixed both. A shared `Color` type lists the color roles (`primary`, `accent`, `neutral`, `info`, `success`, `warning`, `error`, `pruefpunkt`). There is no `secondary` color: the brands only have primary and accent. A quieter button is a shape, `variant="tonal"` (a pale tint of the color with normal text, like Material 3's filled tonal button); `neutral` is only for Badge and Alert (no color meaning).
 
