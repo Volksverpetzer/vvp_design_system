@@ -1,5 +1,11 @@
 # @volksverpetzer/ui-web
 
+## 0.17.2
+
+### Patch Changes
+
+- [#79](https://github.com/Volksverpetzer/vvp_design_system/pull/79) [`c9fa812`](https://github.com/Volksverpetzer/vvp_design_system/commit/c9fa8125ab3e18218786e6990ca17685cf852cbf) Thanks [@rejas](https://github.com/rejas)! - Bump `lucide-react` to `^1.84.0`.
+
 ## 0.17.1
 
 ### Patch Changes
