@@ -1,6 +1,6 @@
 /*
  * LinkButton's fixed look: a subtle bordered "pill card" with a soft
- * drop shadow, distinct from Button's ghost variant (see LinkButton.tsx
+ * drop shadow, distinct from Button's outline variant (see LinkButton.tsx
  * for why). Colors are expressed via the same --vvp-* tokens Button.css
  * uses, so this stays in sync with the shared palette automatically.
  *

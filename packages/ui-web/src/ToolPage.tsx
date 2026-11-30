@@ -118,7 +118,7 @@ export function ToolPage({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="vvp-ui-btn vvp-ui-btn--ghost vvp-ui-btn--sm vvp-ui-tool-page__icon-link"
+            className="vvp-ui-btn vvp-ui-btn--primary vvp-ui-btn--outline vvp-ui-btn--sm vvp-ui-tool-page__icon-link"
           >
             <GithubIcon />
           </a>
