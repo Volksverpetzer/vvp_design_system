@@ -84,3 +84,43 @@ for (const brand of BRANDS) {
     }
   }
 }
+
+// `accentText` is the accent color's text/outline role (the way `linkText`
+// is primary's): the selected amount pill and active custom-amount input on
+// the crowdfunding site. Same AA text bar, on both surfaces. `accent` itself
+// stays the fill behind white text (donate button), which is why the two
+// split in dark mode.
+for (const brand of BRANDS) {
+  const colors = loadColors(brand);
+  for (const scheme of SCHEMES) {
+    for (const surface of SURFACES) {
+      const fg = colors[scheme].accentText.$value;
+      const bg = colors[scheme][surface].$value;
+      test(`${brand} ${scheme}: accentText ${fg} on ${surface} ${bg} ≥ ${WCAG_AA_TEXT}:1`, () => {
+        const ratio = contrastRatio(fg, bg);
+        assert.ok(
+          ratio >= WCAG_AA_TEXT,
+          `${brand} ${scheme} accentText ${fg} on ${surface} ${bg} is ${ratio.toFixed(3)}:1, needs ≥ ${WCAG_AA_TEXT}:1`,
+        );
+      });
+    }
+  }
+}
+
+// `borderAccent` outlines form controls (amount pills, custom-amount input,
+// progress track) and must reach the WCAG 1.4.11 non-text minimum against the
+// page background. Dark mode only for now: the light values still equal
+// `surfaceAccent` (the design's pale border) pending a design decision.
+const WCAG_NON_TEXT = 3;
+for (const brand of BRANDS) {
+  const colors = loadColors(brand);
+  const fg = colors.dark.borderAccent.$value;
+  const bg = colors.dark.background.$value;
+  test(`${brand} dark: borderAccent ${fg} on background ${bg} ≥ ${WCAG_NON_TEXT}:1`, () => {
+    const ratio = contrastRatio(fg, bg);
+    assert.ok(
+      ratio >= WCAG_NON_TEXT,
+      `${brand} dark borderAccent ${fg} on background ${bg} is ${ratio.toFixed(3)}:1, needs ≥ ${WCAG_NON_TEXT}:1`,
+    );
+  });
+}
