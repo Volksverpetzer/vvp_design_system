@@ -50,9 +50,9 @@ export const Default: Story = {};
 export const WithTags: Story = {
   args: {
     tags: [
-      { label: "MP3", variant: "neutral" },
-      { label: "KI-gestützt", variant: "accent" },
-      { label: "WordPress", variant: "primary" },
+      { label: "MP3", color: "neutral" },
+      { label: "KI-gestützt", color: "accent" },
+      { label: "WordPress", color: "primary" },
     ],
   },
 };

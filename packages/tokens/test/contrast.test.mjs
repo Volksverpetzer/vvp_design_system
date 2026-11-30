@@ -124,3 +124,75 @@ for (const brand of BRANDS) {
     );
   });
 }
+
+// `borderControl` is the resting outline of form controls (ui-web Input and
+// PillGroup), so it must reach the WCAG 1.4.11 non-text minimum against the
+// page background in every brand and scheme.
+for (const brand of BRANDS) {
+  const colors = loadColors(brand);
+  for (const scheme of SCHEMES) {
+    const fg = colors[scheme].borderControl.$value;
+    const bg = colors[scheme].background.$value;
+    test(`${brand} ${scheme}: borderControl ${fg} on background ${bg} ≥ ${WCAG_NON_TEXT}:1`, () => {
+      const ratio = contrastRatio(fg, bg);
+      assert.ok(
+        ratio >= WCAG_NON_TEXT,
+        `${brand} ${scheme} borderControl ${fg} on background ${bg} is ${ratio.toFixed(3)}:1, needs ≥ ${WCAG_NON_TEXT}:1`,
+      );
+    });
+  }
+}
+
+// ui-web's tonal Button puts `text` on the color's pale tint: `surface` for
+// primary, `surfaceAccent` for accent. Same AA text bar.
+for (const brand of BRANDS) {
+  const colors = loadColors(brand);
+  for (const scheme of SCHEMES) {
+    for (const tint of ["surface", "surfaceAccent"]) {
+      const fg = colors[scheme].text.$value;
+      const bg = colors[scheme][tint].$value;
+      test(`${brand} ${scheme}: text ${fg} on ${tint} ${bg} ≥ ${WCAG_AA_TEXT}:1`, () => {
+        const ratio = contrastRatio(fg, bg);
+        assert.ok(
+          ratio >= WCAG_AA_TEXT,
+          `${brand} ${scheme} text ${fg} on ${tint} ${bg} is ${ratio.toFixed(3)}:1, needs ≥ ${WCAG_AA_TEXT}:1`,
+        );
+      });
+    }
+  }
+}
+
+// ui-web's solid Button: `onPrimary` text on the color at rest and on hover,
+// where the color is mixed 85% with black (CSS color-mix in srgb, i.e. a
+// straight blend of the gamma-encoded channels).
+function mixWithBlack(hex, share) {
+  const toHex = (c) =>
+    Math.round(c * 255)
+      .toString(16)
+      .padStart(2, "0");
+  return `#${parseHex(hex)
+    .map((c) => toHex(c * share))
+    .join("")}`;
+}
+
+for (const brand of BRANDS) {
+  const colors = loadColors(brand);
+  for (const scheme of SCHEMES) {
+    const on = colors[scheme].onPrimary.$value;
+    for (const role of ["primary", "accent"]) {
+      const fill = colors[scheme][role].$value;
+      for (const [state, bg] of [
+        ["rest", fill],
+        ["hover", mixWithBlack(fill, 0.85)],
+      ]) {
+        test(`${brand} ${scheme}: onPrimary ${on} on ${role} (${state}) ${bg} ≥ ${WCAG_AA_TEXT}:1`, () => {
+          const ratio = contrastRatio(on, bg);
+          assert.ok(
+            ratio >= WCAG_AA_TEXT,
+            `${brand} ${scheme} onPrimary on ${role} (${state}) ${bg} is ${ratio.toFixed(3)}:1, needs ≥ ${WCAG_AA_TEXT}:1`,
+          );
+        });
+      }
+    }
+  }
+}

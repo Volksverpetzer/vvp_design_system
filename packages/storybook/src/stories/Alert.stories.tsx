@@ -6,11 +6,11 @@ const meta: Meta<typeof Alert> = {
   component: Alert,
   tags: ["autodocs"],
   args: {
-    variant: "neutral",
+    color: "neutral",
     children: "Dein Kurzlink ist bereit.",
   },
   argTypes: {
-    variant: {
+    color: {
       control: "select",
       options: ["neutral", "error"],
     },
@@ -23,5 +23,5 @@ type Story = StoryObj<typeof Alert>;
 export const Neutral: Story = {};
 
 export const Error: Story = {
-  args: { variant: "error", children: "Diese URL ist ungültig." },
+  args: { color: "error", children: "Diese URL ist ungültig." },
 };

@@ -1,12 +1,16 @@
 import type { HTMLAttributes } from "react";
 
+import type { Color } from "./Color";
 import "./Alert.css";
 
-export type AlertVariant = "neutral" | "error";
+export type AlertColor = Extract<Color, "neutral" | "error">;
 
-export interface AlertProps extends HTMLAttributes<HTMLDivElement> {
+export interface AlertProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  "color"
+> {
   /** @default "neutral" */
-  variant?: AlertVariant;
+  color?: AlertColor;
 }
 
 /**
@@ -14,10 +18,10 @@ export interface AlertProps extends HTMLAttributes<HTMLDivElement> {
  * Plain container like `Card`; put whatever content (text, a title, an
  * icon) you need inside.
  */
-export function Alert({ variant = "neutral", className, ...rest }: AlertProps) {
+export function Alert({ color = "neutral", className, ...rest }: AlertProps) {
   const classes = [
     "vvp-ui-alert",
-    variant === "error" && "vvp-ui-alert--error",
+    color === "error" && "vvp-ui-alert--error",
     className,
   ]
     .filter(Boolean)

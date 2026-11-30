@@ -1,7 +1,7 @@
 /*
  * Colored stripe on the left plus a 10% tint of the same color, mixed with
  * transparent (not white) so the tint also works on dark backgrounds. Each
- * variant only sets --vvp-ui-callout-accent; info uses link-text rather
+ * color only sets --vvp-ui-callout-accent; info uses link-text rather
  * than primary because link-text is the blue guaranteed to reach WCAG AA
  * on background and surface in every brand and scheme.
  */

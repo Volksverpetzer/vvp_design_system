@@ -16,10 +16,10 @@ export interface LinkButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement>
  * downloads), where an actual link is the correct element, not a button
  * with an onClick that changes location.
  *
- * Unlike `Button`, this has no `variant` choice: a link is inherently a
+ * Unlike `Button`, this has no `color`/`variant` choice: a link is inherently a
  * secondary/tertiary action, never a page's primary CTA, so it always
  * renders the one bordered, low-emphasis look (see LinkButton.css) rather
- * than reusing `Button`'s ghost variant directly — `Button`'s ghost shape
+ * than reusing `Button`'s outline variant directly — `Button`'s outline shape
  * is shared with `ThemeToggle`, which needs its own pill/circle geometry.
  */
 export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(

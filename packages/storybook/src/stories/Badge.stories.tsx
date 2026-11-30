@@ -7,11 +7,11 @@ const meta: Meta<typeof Badge> = {
   tags: ["autodocs"],
   args: {
     children: "Badge",
-    variant: "neutral",
+    color: "neutral",
     size: "md",
   },
   argTypes: {
-    variant: {
+    color: {
       control: "select",
       options: ["primary", "accent", "neutral", "error", "pruefpunkt"],
     },
@@ -28,19 +28,19 @@ type Story = StoryObj<typeof Badge>;
 export const Neutral: Story = {};
 
 export const Primary: Story = {
-  args: { variant: "primary" },
+  args: { color: "primary" },
 };
 
 export const Accent: Story = {
-  args: { variant: "accent" },
+  args: { color: "accent" },
 };
 
 export const Error: Story = {
-  args: { variant: "error", children: "Fehler" },
+  args: { color: "error", children: "Fehler" },
 };
 
 export const Pruefpunkt: Story = {
-  args: { variant: "pruefpunkt", children: "Prüfpunkt" },
+  args: { color: "pruefpunkt", children: "Prüfpunkt" },
 };
 
 const YouTubeIcon = () => (
@@ -55,7 +55,7 @@ const YouTubeIcon = () => (
 
 export const WithIcon: Story = {
   name: "With icon (e.g. a YouTube category tag)",
-  args: { variant: "error", icon: <YouTubeIcon />, children: "YouTube" },
+  args: { color: "error", icon: <YouTubeIcon />, children: "YouTube" },
 };
 
 export const Sizes: Story = {
@@ -71,13 +71,13 @@ export const Sizes: Story = {
   ),
 };
 
-export const AllVariants: Story = {
+export const AllColors: Story = {
   render: (args) => (
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
       {(["primary", "accent", "neutral", "error", "pruefpunkt"] as const).map(
-        (variant) => (
-          <Badge key={variant} {...args} variant={variant}>
-            {variant}
+        (color) => (
+          <Badge key={color} {...args} color={color}>
+            {color}
           </Badge>
         ),
       )}

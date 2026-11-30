@@ -7,14 +7,19 @@ const meta: Meta<typeof Button> = {
   tags: ["autodocs"],
   args: {
     children: "Button",
-    variant: "primary",
+    color: "primary",
+    variant: "solid",
     size: "md",
     disabled: false,
   },
   argTypes: {
+    color: {
+      control: "select",
+      options: ["primary", "accent"],
+    },
     variant: {
       control: "select",
-      options: ["primary", "secondary", "ghost", "accent"],
+      options: ["solid", "tonal", "outline"],
     },
     size: {
       control: "select",
@@ -28,29 +33,37 @@ type Story = StoryObj<typeof Button>;
 
 export const Primary: Story = {};
 
-export const Secondary: Story = {
-  args: { variant: "secondary" },
-};
-
-export const Ghost: Story = {
-  args: { variant: "ghost" },
-};
-
 export const Accent: Story = {
-  args: { variant: "accent", children: "Jetzt spenden" },
+  args: { color: "accent", children: "Jetzt spenden" },
+};
+
+export const Tonal: Story = {
+  args: { variant: "tonal" },
+};
+
+export const Outline: Story = {
+  args: { variant: "outline" },
 };
 
 export const Disabled: Story = {
   args: { disabled: true },
 };
 
-export const AllVariants: Story = {
+/** Every color in every shape: solid, tonal, outline. */
+export const AllColorsAndVariants: Story = {
   render: (args) => (
-    <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-      {(["primary", "secondary", "ghost", "accent"] as const).map((variant) => (
-        <Button key={variant} {...args} variant={variant}>
-          {variant}
-        </Button>
+    <div style={{ display: "grid", gap: 12 }}>
+      {(["solid", "tonal", "outline"] as const).map((variant) => (
+        <div
+          key={variant}
+          style={{ display: "flex", gap: 12, flexWrap: "wrap" }}
+        >
+          {(["primary", "accent"] as const).map((color) => (
+            <Button key={color} {...args} color={color} variant={variant}>
+              {color} {variant}
+            </Button>
+          ))}
+        </div>
       ))}
     </div>
   ),

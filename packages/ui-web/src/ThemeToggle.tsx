@@ -80,7 +80,7 @@ export function ThemeToggle() {
   return (
     <Button
       type="button"
-      variant="ghost"
+      variant="outline"
       size="sm"
       onClick={() => setIsDark(!isDark)}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}

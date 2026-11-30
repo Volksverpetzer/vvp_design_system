@@ -8,7 +8,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--vvp-surface, #e2f0f5);
+  border: 2px solid var(--vvp-border-control, #6f94a6);
   border-radius: var(--vvp-radius-full, 9999px);
   background: var(--vvp-background, #fff);
   color: var(--vvp-text, #111);
@@ -48,5 +48,28 @@
 .vvp-ui-pill-group__option[aria-checked="true"] {
   background: var(--vvp-primary, #1b7194);
   border-color: var(--vvp-primary, #1b7194);
+  color: var(--vvp-on-primary, #fff);
+}
+
+/*
+ * color="accent": pink instead of primary blue, for donation forms (next
+ * to an accent Button). Selected is filled like the default (white on
+ * accent: 5.0:1 dark, 4.5:1 light); hover and focus use accentText, which
+ * keeps 4.5:1 on the page in dark mode where accent itself is 3.9:1.
+ */
+.vvp-ui-pill-group[data-color="accent"]
+  .vvp-ui-pill-group__option:hover:not(:disabled) {
+  border-color: var(--vvp-accent-text, #c81f79);
+}
+
+.vvp-ui-pill-group[data-color="accent"]
+  .vvp-ui-pill-group__option:focus-visible {
+  outline-color: var(--vvp-accent-text, #c81f79);
+}
+
+.vvp-ui-pill-group[data-color="accent"]
+  .vvp-ui-pill-group__option[aria-checked="true"] {
+  background: var(--vvp-accent, #db2685);
+  border-color: var(--vvp-accent, #db2685);
   color: var(--vvp-on-primary, #fff);
 }
