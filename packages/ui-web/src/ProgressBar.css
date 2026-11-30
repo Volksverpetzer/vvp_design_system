@@ -41,7 +41,9 @@
   width: 100%;
   height: 24px;
   background: var(--vvp-surface-disabled, #ddd);
-  border: 1px solid var(--vvp-surface-input, #badde8);
+  /* borderControl keeps the track's outline at 3:1 against the page; the
+     surfaceDisabled fill alone is ~1.5:1 there. */
+  border: 1px solid var(--vvp-border-control, #6f94a6);
   overflow: hidden;
   position: relative;
 }

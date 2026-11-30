@@ -49,7 +49,13 @@
 .vvp-ui-btn--primary {
   --vvp-ui-btn-fill: var(--vvp-primary, #1b7194);
   --vvp-ui-btn-on: var(--vvp-on-primary, #fff);
-  --vvp-ui-btn-fill-hover: var(--vvp-primary-muted, #3893c0);
+  /* Darker on hover, like accent: primaryMuted (lighter for Mimikama)
+     left white text at 3.5:1 there. */
+  --vvp-ui-btn-fill-hover: color-mix(
+    in srgb,
+    var(--vvp-primary, #1b7194) 85%,
+    black
+  );
   --vvp-ui-btn-tint: var(--vvp-surface, #e2f0f5);
   --vvp-ui-btn-line: var(--vvp-link-text, #1b7194);
   --vvp-ui-btn-line-text: var(--vvp-link-text, #1b7194);
