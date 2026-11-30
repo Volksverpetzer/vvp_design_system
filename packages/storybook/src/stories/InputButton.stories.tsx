@@ -48,3 +48,22 @@ export const Invalid: Story = {
   args: { "aria-invalid": true, defaultValue: "not-a-url" },
   render: (args) => <ControlledInputButton {...args} />,
 };
+
+/**
+ * A consumer class (here monospace) is added to the field's own class, so
+ * the layout and the room reserved for the button stay intact.
+ */
+export const WithClassName: Story = {
+  name: "With a consumer className",
+  args: {
+    className: "story-mono",
+    defaultValue: "https://pruef.org/r0y74uZg",
+    buttonLabel: "Copy",
+  },
+  render: (args) => (
+    <>
+      <style>{`.story-mono { font-family: ui-monospace, monospace; }`}</style>
+      <ControlledInputButton {...args} />
+    </>
+  ),
+};
