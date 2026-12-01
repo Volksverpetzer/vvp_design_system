@@ -1,52 +1,184 @@
 {
   "color": {
     "light": {
-      "background": { "$value": "#FFF", "$type": "color" },
-      "surface": { "$value": "#EEE", "$type": "color" },
-      "surfaceInput": { "$value": "#CCC", "$type": "color" },
-      "surfaceDisabled": { "$value": "#BBB", "$type": "color" },
-      "surfaceError": { "$value": "#B71C1C", "$type": "color" },
-      "surfaceAccent": { "$value": "#E4E7E9", "$type": "color" },
-      "text": { "$value": "#000", "$type": "color" },
-      "textMuted": { "$value": "#666", "$type": "color" },
-      "iconSubtle": { "$value": "#8B8B8B", "$type": "color" },
-      "onPrimary": { "$value": "#FFF", "$type": "color" },
-      "onError": { "$value": "#FFF", "$type": "color" },
-      "primary": { "$value": "#DB0301", "$type": "color" },
-      "primaryMuted": { "$value": "#E8433E", "$type": "color" },
-      "linkText": { "$value": "#D40201", "$type": "color" },
-      "accent": { "$value": "#4E5F6B", "$type": "color" },
-      "accentText": { "$value": "#4E5F6B", "$type": "color" },
-      "borderAccent": { "$value": "#E4E7E9", "$type": "color" },
-      "borderControl": { "$value": "#888", "$type": "color" },
-      "error": { "$value": "#B71C1C", "$type": "color" },
-      "warning": { "$value": "#9A5B00", "$type": "color" },
-      "success": { "$value": "#2B7330", "$type": "color" },
-      "pruefpunkt": { "$value": "#442674", "$type": "color" }
+      "background": {
+        "$value": "#FFFFFF",
+        "$type": "color"
+      },
+      "surface": {
+        "$value": "#FBF9F5",
+        "$type": "color"
+      },
+      "surfaceInput": {
+        "$value": "#FFFDFA",
+        "$type": "color"
+      },
+      "surfaceDisabled": {
+        "$value": "#E4E7E9",
+        "$type": "color"
+      },
+      "surfaceError": {
+        "$value": "#B71C1C",
+        "$type": "color"
+      },
+      "surfaceAccent": {
+        "$value": "#DEEAEB",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "#243C40",
+        "$type": "color"
+      },
+      "textMuted": {
+        "$value": "#40565A",
+        "$type": "color"
+      },
+      "iconSubtle": {
+        "$value": "#4D7076",
+        "$type": "color"
+      },
+      "onPrimary": {
+        "$value": "#FFFFFF",
+        "$type": "color"
+      },
+      "onError": {
+        "$value": "#FFFFFF",
+        "$type": "color"
+      },
+      "primary": {
+        "$value": "#A64235",
+        "$type": "color"
+      },
+      "primaryMuted": {
+        "$value": "#AE4E43",
+        "$type": "color"
+      },
+      "linkText": {
+        "$value": "#3A5A5F",
+        "$type": "color"
+      },
+      "accent": {
+        "$value": "#3A5A5F",
+        "$type": "color"
+      },
+      "accentText": {
+        "$value": "#3A5A5F",
+        "$type": "color"
+      },
+      "borderAccent": {
+        "$value": "#DDD2C3",
+        "$type": "color"
+      },
+      "borderControl": {
+        "$value": "#6C7E80",
+        "$type": "color"
+      },
+      "error": {
+        "$value": "#B71C1C",
+        "$type": "color"
+      },
+      "warning": {
+        "$value": "#9A5B00",
+        "$type": "color"
+      },
+      "success": {
+        "$value": "#2B7330",
+        "$type": "color"
+      },
+      "pruefpunkt": {
+        "$value": "#442674",
+        "$type": "color"
+      }
     },
     "dark": {
-      "background": { "$value": "#212121", "$type": "color" },
-      "surface": { "$value": "#333", "$type": "color" },
-      "surfaceInput": { "$value": "#15202B", "$type": "color" },
-      "surfaceDisabled": { "$value": "#444", "$type": "color" },
-      "surfaceError": { "$value": "#6E1111", "$type": "color" },
-      "surfaceAccent": { "$value": "#2B2D2F", "$type": "color" },
-      "text": { "$value": "#E1C9E1", "$type": "color" },
-      "textMuted": { "$value": "#AAA", "$type": "color" },
-      "iconSubtle": { "$value": "#8B8B8B", "$type": "color" },
-      "onPrimary": { "$value": "#FFFFFF", "$type": "color" },
-      "onError": { "$value": "#FEE2E2", "$type": "color" },
-      "primary": { "$value": "#E00301", "$type": "color" },
-      "primaryMuted": { "$value": "#E85955", "$type": "color" },
-      "linkText": { "$value": "#FF7A78", "$type": "color" },
-      "accent": { "$value": "#62727C", "$type": "color" },
-      "accentText": { "$value": "#8FA0AB", "$type": "color" },
-      "borderAccent": { "$value": "#6B7680", "$type": "color" },
-      "borderControl": { "$value": "#7A7A7A", "$type": "color" },
-      "error": { "$value": "#FF8A80", "$type": "color" },
-      "warning": { "$value": "#E0A84A", "$type": "color" },
-      "success": { "$value": "#66BB6A", "$type": "color" },
-      "pruefpunkt": { "$value": "#8B5CF6", "$type": "color" }
+      "background": {
+        "$value": "#1B292D",
+        "$type": "color"
+      },
+      "surface": {
+        "$value": "#243C40",
+        "$type": "color"
+      },
+      "surfaceInput": {
+        "$value": "#30484B",
+        "$type": "color"
+      },
+      "surfaceDisabled": {
+        "$value": "#3F5052",
+        "$type": "color"
+      },
+      "surfaceError": {
+        "$value": "#67302B",
+        "$type": "color"
+      },
+      "surfaceAccent": {
+        "$value": "#2D4549",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "#F3EEE7",
+        "$type": "color"
+      },
+      "textMuted": {
+        "$value": "#C3CECC",
+        "$type": "color"
+      },
+      "iconSubtle": {
+        "$value": "#A5B9B7",
+        "$type": "color"
+      },
+      "onPrimary": {
+        "$value": "#243C40",
+        "$type": "color"
+      },
+      "onError": {
+        "$value": "#FEE2E2",
+        "$type": "color"
+      },
+      "primary": {
+        "$value": "#E9A397",
+        "$type": "color"
+      },
+      "primaryMuted": {
+        "$value": "#D99083",
+        "$type": "color"
+      },
+      "linkText": {
+        "$value": "#A9C9C4",
+        "$type": "color"
+      },
+      "accent": {
+        "$value": "#90B5AC",
+        "$type": "color"
+      },
+      "accentText": {
+        "$value": "#B1CCC5",
+        "$type": "color"
+      },
+      "borderAccent": {
+        "$value": "#50696B",
+        "$type": "color"
+      },
+      "borderControl": {
+        "$value": "#829A9C",
+        "$type": "color"
+      },
+      "error": {
+        "$value": "#FF8A80",
+        "$type": "color"
+      },
+      "warning": {
+        "$value": "#E0A84A",
+        "$type": "color"
+      },
+      "success": {
+        "$value": "#90C5A3",
+        "$type": "color"
+      },
+      "pruefpunkt": {
+        "$value": "#B59AF0",
+        "$type": "color"
+      }
     }
   }
 }
