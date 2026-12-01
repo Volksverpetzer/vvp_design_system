@@ -1,5 +1,11 @@
 # @volksverpetzer/design-tokens
 
+## 1.1.0
+
+### Minor Changes
+
+- [#86](https://github.com/Volksverpetzer/vvp_design_system/pull/86) [`ec8c5e1`](https://github.com/Volksverpetzer/vvp_design_system/commit/ec8c5e16b90305d9b0c5a6026349dee0b66ec588) Thanks [@rejas](https://github.com/rejas)! - Mimikama-Farben an das aktuelle Corporate Design angepasst: Terrakotta als Hauptfarbe, Petrol als Akzent- und Linkfarbe, warme helle Hintergründe und ein farblich abgestimmter Dark Mode ([#85](https://github.com/Volksverpetzer/vvp_design_system/issues/85)).
+
 ## 1.0.0
 
 ### Major Changes
