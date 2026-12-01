@@ -3,7 +3,10 @@ name: Check and Lint
 on:
   push:
     branches:
-      - "**"
+      - main
+  # Pull requests from forks never trigger `push` here. Without this, a required
+  # check on main would never report for outside contributions.
+  pull_request:
 
 permissions:
   contents: read
