@@ -128,7 +128,7 @@
         "$type": "color"
       },
       "onPrimary": {
-        "$value": "#243C40",
+        "$value": "#1C2F32",
         "$type": "color"
       },
       "onError": {
@@ -156,7 +156,7 @@
         "$type": "color"
       },
       "borderAccent": {
-        "$value": "#50696B",
+        "$value": "#5E7577",
         "$type": "color"
       },
       "borderControl": {
