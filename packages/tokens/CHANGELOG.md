@@ -1,5 +1,11 @@
 # @volksverpetzer/design-tokens
 
+## 1.2.0
+
+### Minor Changes
+
+- [#91](https://github.com/Volksverpetzer/vvp_design_system/pull/91) [`7704bf9`](https://github.com/Volksverpetzer/vvp_design_system/commit/7704bf941f710a777d48a22bd9a349524cb2ed22) Thanks [@rejas](https://github.com/rejas)! - `--vvp-font-family` (`webFontFamily`) is now `'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif`. Source Sans 3 is the current name and version of the house font Source Sans Pro, and the name Divi uses since 5.20.1. `'Source Sans Pro'` stays in the stack as a fallback for pages that only register the font under its former name. Pages must register an `@font-face` for `'Source Sans 3'` (for example by loading `@volksverpetzer/ui-web/fonts.css`) to get the new version.
+
 ## 1.1.0
 
 ### Minor Changes
