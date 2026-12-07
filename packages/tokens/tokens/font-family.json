@@ -22,8 +22,8 @@
     }
   },
   "webFontFamily": {
-    "$value": "'Source Sans Pro', system-ui, sans-serif",
+    "$value": "'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif",
     "$type": "fontFamily",
-    "$description": "CSS font-family stack for web consumers. The @font-face rules themselves are registered in vvp_wp_theme/volksverpetzer/style.css — this token is just the stack value, for wherever that stylesheet's family name needs to be referenced (e.g. ui-web used standalone, outside the Divi theme)."
+    "$description": "CSS font-family stack for web consumers. 'Source Sans 3' is the font's current name (and the one Divi's Google Fonts list uses since Divi 5.20.1); 'Source Sans Pro' stays as a fallback for pages that only register the font under its former name. The @font-face rules themselves are registered in vvp_wp_theme/volksverpetzer/css/fonts.css on the website and in @volksverpetzer/ui-web's fonts.css / styles.css elsewhere — this token is just the stack value."
   }
 }
