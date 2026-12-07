@@ -1,7 +1,7 @@
 {
   "name": "@volksverpetzer/ui-web",
   "version": "1.0.1",
-  "description": "Shared brand-visible React components (Button, Badge, Card, ProgressBar, Input, Alert, Callout, Slider, ThemeToggle, InputButton) for vvp_link_shortener, vvp_divi5_extensions, crowdfunding, and vectorcrawl. Plain, hand-scoped CSS (vvp-ui-* class prefix) consuming the --vvp-* custom properties emitted by @volksverpetzer/design-tokens — no Tailwind classes, so it drops into a Tailwind app and Divi's WordPress-embedded CSS alike. Also vendors the house webfont (Source Sans Pro, weights 400/600/700 plus italics) so consumers don't need their own @fontsource dependency.",
+  "description": "Shared brand-visible React components (Button, Badge, Card, ProgressBar, Input, Alert, Callout, Slider, ThemeToggle, InputButton) for vvp_link_shortener, vvp_divi5_extensions, crowdfunding, and vectorcrawl. Plain, hand-scoped CSS (vvp-ui-* class prefix) consuming the --vvp-* custom properties emitted by @volksverpetzer/design-tokens — no Tailwind classes, so it drops into a Tailwind app and Divi's WordPress-embedded CSS alike. Also vendors the house webfont (Source Sans 3, weights 400/600/700 plus italics, also declared under its former name Source Sans Pro) so consumers don't need their own @fontsource dependency.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -32,7 +32,7 @@
     "check:ts": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {
-    "@fontsource/source-sans-pro": "^5.3.0",
+    "@fontsource/source-sans-3": "^5.3.1",
     "@types/react": "^19.3.3",
     "react": "^19.3.1",
     "typescript": "^6.0.3"
