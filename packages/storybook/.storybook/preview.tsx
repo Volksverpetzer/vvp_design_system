@@ -6,10 +6,14 @@ import volksverpetzerCss from "@volksverpetzer/design-tokens/css/volksverpetzer.
 import mimikamaCss from "@volksverpetzer/design-tokens/css/mimikama.css?raw";
 import elevationCss from "@volksverpetzer/design-tokens/css/elevation.css?raw";
 import elevationAccentCss from "@volksverpetzer/design-tokens/css/elevation-accent.css?raw";
+import fontFamilyCss from "@volksverpetzer/design-tokens/css/font-family.css?raw";
 import fontSizeCss from "@volksverpetzer/design-tokens/css/font-size.css?raw";
 import iconSizeCss from "@volksverpetzer/design-tokens/css/icon-size.css?raw";
 import radiusCss from "@volksverpetzer/design-tokens/css/radius.css?raw";
 import spacingCss from "@volksverpetzer/design-tokens/css/spacing.css?raw";
+// The house webfont's @font-face rules, vendored by ui-web, so stories
+// render in the brand font rather than whatever system-ui resolves to.
+import "@volksverpetzer/ui-web/fonts.css";
 
 const BRAND_CSS: Record<string, string> = {
   volksverpetzer: volksverpetzerCss,
@@ -21,6 +25,7 @@ const BRAND_CSS: Record<string, string> = {
 const SHARED_CSS = [
   spacingCss,
   radiusCss,
+  fontFamilyCss,
   fontSizeCss,
   iconSizeCss,
   elevationCss,
@@ -52,8 +57,7 @@ function TokensProvider({
     document.documentElement.classList.toggle("dark", scheme === "dark");
     document.body.style.background = "var(--vvp-background)";
     document.body.style.color = "var(--vvp-text)";
-    document.body.style.fontFamily =
-      "system-ui, -apple-system, Segoe UI, sans-serif";
+    document.body.style.fontFamily = "var(--vvp-font-family)";
   }, [brand, scheme]);
 
   return children;
