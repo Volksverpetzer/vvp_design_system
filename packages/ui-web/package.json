@@ -29,7 +29,8 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/bundle-css.mjs",
-    "check:ts": "tsc --noEmit -p tsconfig.json"
+    "check:ts": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.mjs\""
   },
   "devDependencies": {
     "@fontsource/source-sans-3": "^5.3.1",

@@ -33,15 +33,22 @@
  * itself as text — reads as a label, not a button. Tints are
  * derived with color-mix() rather than separate "light" tokens, so they
  * stay in sync with the source color automatically.
+ *
+ * 10% tints keep every badge at WCAG AA (4.5:1) in both brands; accent also
+ * needs its text role `accentText`. At 15% with the fill colors,
+ * Volksverpetzer primary was 4.44:1, accent 3.62:1 and error 4.42:1.
+ * Primary keeps `primary` as text rather than `linkText`: Mimikama's
+ * `linkText` is teal, its primary red-brown.
+ * test/badge-contrast.test.mjs checks these rules against the tokens.
  */
 .vvp-ui-badge--primary {
-  background: color-mix(in srgb, var(--vvp-primary, #1b7194) 15%, white);
+  background: color-mix(in srgb, var(--vvp-primary, #1b7194) 10%, white);
   color: var(--vvp-primary, #1b7194);
 }
 
 .vvp-ui-badge--accent {
-  background: color-mix(in srgb, var(--vvp-accent, #db2685) 15%, white);
-  color: var(--vvp-accent, #db2685);
+  background: color-mix(in srgb, var(--vvp-accent, #db2685) 10%, white);
+  color: var(--vvp-accent-text, #c81f79);
 }
 
 .vvp-ui-badge--neutral {
@@ -50,12 +57,12 @@
 }
 
 .vvp-ui-badge--error {
-  background: color-mix(in srgb, var(--vvp-error, #c62828) 15%, white);
+  background: color-mix(in srgb, var(--vvp-error, #c62828) 10%, white);
   color: var(--vvp-error, #c62828);
 }
 
 .vvp-ui-badge--pruefpunkt {
-  background: color-mix(in srgb, var(--vvp-pruefpunkt, #442674) 15%, white);
+  background: color-mix(in srgb, var(--vvp-pruefpunkt, #442674) 10%, white);
   color: var(--vvp-pruefpunkt, #442674);
 }
 
@@ -66,17 +73,22 @@
  * 15% they lose too much contrast against their own text color (as low as
  * ~2:1 for some color/brand pairings, against a 4.5:1 requirement).
  *
- * Each color below uses whichever tint direction and percentage clears
- * 4.5:1 for both Volksverpetzer and Mimikama's dark palettes (verified with
- * the WCAG contrast formula) — primary and accent read fine tinted toward
- * white, error and pruefpunkt need black instead.
+ * All four colors tint toward black and clear 4.5:1 for both brands'
+ * dark palettes (test/badge-contrast.test.mjs). Primary and accent used to
+ * sit on a near-white tint instead, which broke once Mimikama's dark
+ * palette went pastel (#E9A397 on near-white was 2.00:1). Toward black
+ * they use the text roles `linkText` / `accentText`, which are lightened
+ * for exactly that kind of dark background: the dark `primary` /
+ * `accent` fills are too dark as text for Volksverpetzer (3.79:1 / 3.85:1).
  */
 .dark .vvp-ui-badge--primary {
-  background: color-mix(in srgb, var(--vvp-primary, #1b7194) 5%, white);
+  background: color-mix(in srgb, var(--vvp-primary, #2e769c) 15%, black);
+  color: var(--vvp-link-text, #4a9cc7);
 }
 
 .dark .vvp-ui-badge--accent {
-  background: #fff;
+  background: color-mix(in srgb, var(--vvp-accent, #d31c74) 15%, black);
+  color: var(--vvp-accent-text, #e8559a);
 }
 
 .dark .vvp-ui-badge--error {
